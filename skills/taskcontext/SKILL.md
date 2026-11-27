@@ -61,8 +61,9 @@ Shared identity sessions live under `$XDG_STATE_HOME/pocketcontext-id/` (default
 thirty absolute days. App defaults and tokens remain under TaskContext's own
 state directory. Assertions are single-use and audience-bound for sixty seconds.
 App tokens expire at assertion issue time plus fifteen minutes; PocketBase refresh
-cannot extend them. Ordinary commands renew through identity without opening a
-browser and never silently switch to another authentication method.
+cannot extend them. Commands, including `whoami`, reuse the saved app token and
+renew through identity only within two minutes of its expiry, without opening a
+browser and never silently switching to another authentication method.
 
 `taskcontext login --google` remains the explicit direct-app fallback; over SSH it
 requires forwarding port8765. `login --password` remains explicit for provisioned

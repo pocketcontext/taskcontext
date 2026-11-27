@@ -8,7 +8,8 @@ Sign in with `taskcontext login --url https://tasks.pocketcontext.com --email yo
 Use bare `taskcontext login --url https://tasks.pocketcontext.com --email you@pocketcontext.com`
 for shared hosted identity. A valid session is reused; otherwise open the hosted
 URL and enter its single-use code in the initiating terminal. This works over SSH
-without forwarding. Ordinary commands renew without browser prompts and never
+without forwarding. Commands reuse the saved app token until two minutes before
+its expiry, then renew without browser prompts and never
 automatically fall back. See [hosted identity login](../SKILL.md#hosted-identity-login)
 for expiry, logout and offboarding.
 
